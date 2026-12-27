@@ -38,4 +38,40 @@ ip route 10.0.1.0 255.255.255.0 10.1.0.2
 ip route 10.0.2.0 255.255.255.0 10.1.0.2 
 ```
 
+### R1
+```text
+R1#trace 10.1.1.10
+Type escape sequence to abort.
+Tracing the route to 10.1.1.10
+
+  1   10.0.0.2        0 msec    0 msec    0 msec    
+  2   10.1.0.1        0 msec    0 msec    0 msec    
+  3   10.1.1.10       0 msec    0 msec    0 msec 
+```
+
+### R2
+```text
+R2#trace 10.0.1.10
+Type escape sequence to abort.
+Tracing the route to 10.0.1.10
+
+  1   10.0.0.1        0 msec    0 msec    0 msec    
+  2   10.0.1.10       0 msec    0 msec    1 msec 
+```
+
+### 3
+```text
+R3#trace 10.0.1.10
+Type escape sequence to abort.
+Tracing the route to 10.0.1.10
+
+  1   10.1.0.2        0 msec    0 msec    0 msec    
+  2   10.0.0.1        0 msec    0 msec    0 msec    
+  3   10.0.1.10       0 msec    0 msec    0 msec 
+```
+
+
+
+
+
 ![Topology](topology.png)
