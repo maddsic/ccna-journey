@@ -12,3 +12,5 @@ Configured end-to-end Layer 3 reachability across three Cisco routers (**R1**, *
 - Manual static route syntax: `ip route <destination-network> <subnet-mask> <next-hop-ip>`
 - Ensuring bidirectional routing so packets can reach the destination *and* return back to the source
 - Verifying installed static (`S`) routes with `show ip route`
+
+![Topology](topology.png)
