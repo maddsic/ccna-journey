@@ -1,1 +1,14 @@
+# Lab: Static Routing (Next-Hop Configuration)
 
+## Overview
+Configured end-to-end Layer 3 reachability across three Cisco routers (**R1**, **R2**, and **R3**) in Packet Tracer using static routes (`ip route`) pointing to each link's next-hop IP address.
+
+## What I Configured
+- **R1:** Added static routes to reach `10.1.0.0/24` and `10.1.1.0/24` using the next-hop address.
+- **R2:** Added static routes to reach `10.0.1.0/24`, `10.0.2.0/24`, and `10.1.1.0/24` using the next-hop address.
+- **R3:** Added static routes to reach `10.0.0.0/24`, `10.0.1.0/24`, and `10.0.2.0/24` using the next-hop address.
+
+## Key Concepts Practiced
+- Manual static route syntax: `ip route <destination-network> <subnet-mask> <next-hop-ip>`
+- Ensuring bidirectional routing so packets can reach the destination *and* return back to the source
+- Verifying installed static (`S`) routes with `show ip route`
