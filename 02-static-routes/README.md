@@ -13,4 +13,29 @@ Configured end-to-end Layer 3 reachability across three Cisco routers (**R1**, *
 - Ensuring bidirectional routing so packets can reach the destination *and* return back to the source
 - Verifying installed static (`S`) routes with `show ip route`
 
+## Configurations
+
+### R1
+```text
+R1#sh run | include ip route
+ip route 10.1.0.0 255.255.255.0 10.0.0.2 
+ip route 10.1.1.0 255.255.255.0 10.0.0.2 
+```
+
+### R2
+```text
+R2#sh run | include ip route
+ip route 10.1.1.0 255.255.255.0 10.1.0.1 
+ip route 10.0.1.0 255.255.255.0 10.0.0.1 
+ip route 10.0.2.0 255.255.255.0 10.0.0.1 
+```
+
+### R3
+```text
+R3#sh run | include ip route
+ip route 10.0.0.0 255.255.255.0 10.1.0.2 
+ip route 10.0.1.0 255.255.255.0 10.1.0.2 
+ip route 10.0.2.0 255.255.255.0 10.1.0.2 
+```
+
 ![Topology](topology.png)
